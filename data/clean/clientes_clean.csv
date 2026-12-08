@@ -1,0 +1,451 @@
+cliente_id,nombre_completo,documento_identidad,region,sector_economico,fecha_registro
+CLI-0001,Hugo Rodríguez Quispe,46913810,Lima,Comercio,2023-04-15
+CLI-0002,Juan Flores Sánchez,41227216,La Libertad,Comercio,2023-07-23
+CLI-0003,Pedro Quispe Pérez,66722344,Arequipa,Comercio,2025-02-20
+CLI-0004,Andrea Torres Mamani,71662963,La Libertad,Manufactura,2024-01-23
+CLI-0005,Elena Vásquez Sánchez,19335534,Lima,Comercio,2023-10-24
+CLI-0006,Diego Huamán Pérez,59684848,Arequipa,Servicios,2024-12-19
+CLI-0007,Claudia Ramírez Pérez,72043515,Arequipa,Manufactura,2024-10-17
+CLI-0008,María Ramírez Mamani,52339391,Arequipa,Comercio,2024-08-03
+CLI-0009,Hugo Mendoza Gonzales,45551614,Lima,Agricultura,2024-07-05
+CLI-0010,Carmen Gonzales Castillo,76238574,Lima,Comercio,2023-04-23
+CLI-0011,Miguel Chávez Espinoza,72820592,La Libertad,Manufactura,2025-05-31
+CLI-0012,Pedro Castro Rodríguez,49392920,La Libertad,Servicios,2025-01-09
+CLI-0013,Ana Vargas Castillo,36697396,Lima,Agricultura,2024-07-06
+CLI-0014,Valeria Quispe Rodríguez,58718453,Lambayeque,Agricultura,2023-11-11
+CLI-0015,Claudia Salazar Flores,26879290,Lima,Servicios,2024-07-16
+CLI-0016,Patricia Sánchez Vargas,63551839,Loreto,Servicios,2024-03-24
+CLI-0017,Juan Vásquez Gutiérrez,40885476,Piura,Comercio,2024-12-25
+CLI-0018,Carlos Castillo Ramírez,47376585,Cusco,Comercio,2023-05-16
+CLI-0019,Valeria Rojas Sánchez,22660194,Lima,Servicios,2024-03-09
+CLI-0020,Hugo Rodríguez Mamani,64038913,Cusco,Agricultura,2023-04-22
+CLI-0021,Pedro Mendoza Ramírez,20117988,La Libertad,Agricultura,2024-07-17
+CLI-0022,Carlos Ramírez Pérez,64547971,La Libertad,No Especificado,2024-02-15
+CLI-0023,Diego Vargas Rojas,75319931,Lima,Comercio,2023-03-01
+CLI-0024,Ricardo Salazar Castillo,31130263,Lima,Servicios,2025-05-21
+CLI-0025,Ana Vásquez Ramírez,15334035,Piura,Comercio,2024-08-20
+CLI-0026,Jorge Ramírez Torres,63121477,Lima,Servicios,2024-04-13
+CLI-0027,Ricardo Rodríguez Flores,38609087,La Libertad,Comercio,2023-12-24
+CLI-0028,Patricia Vargas Espinoza,11049999,Cusco,Servicios,2024-11-10
+CLI-0029,Claudia Gutiérrez Gonzales,46553958,Arequipa,Comercio,2023-12-18
+CLI-0030,María Flores Rojas,47135391,Lima,Comercio,2023-05-14
+CLI-0031,Sofía Gutiérrez Quispe,25015458,Lima,Manufactura,2023-06-02
+CLI-0032,Luis Mamani Vargas,58942697,Puno,Agricultura,2025-05-31
+CLI-0033,Elena Gutiérrez Rojas,30743797,Puno,Comercio,2023-06-16
+CLI-0034,Claudia Castro Rojas,43308443,Lima,Agricultura,2023-04-21
+CLI-0035,Diego Huamán Vargas,40547349,Lima,Servicios,2024-02-13
+CLI-0036,Hugo Castillo Chávez,54446182,Áncash,Comercio,2023-09-25
+CLI-0037,Sofía Huamán Castro,68571795,Piura,Servicios,2024-01-30
+CLI-0038,Fernando Gutiérrez Sánchez,58884978,La Libertad,Manufactura,2023-12-05
+CLI-0039,Fernando Vargas Rojas,53779528,Arequipa,Comercio,2023-05-11
+CLI-0040,Rosa Espinoza Vásquez,50392808,Arequipa,Agricultura,2023-11-08
+CLI-0041,Diego Mendoza Mendoza,38682516,La Libertad,Agricultura,2025-03-26
+CLI-0042,Andrea Castro Flores,41523529,Cusco,Comercio,2023-07-23
+CLI-0043,Carlos Mendoza Rojas,36096655,Cusco,No Especificado,2024-02-14
+CLI-0044,Carmen Pérez Castillo,72350830,Lima,Comercio,2025-05-18
+CLI-0045,Patricia Espinoza Castro,69401199,Piura,Agricultura,2024-05-31
+CLI-0046,Valeria Mendoza Torres,43183955,Lambayeque,Comercio,2025-03-07
+CLI-0047,Lucía Ramírez Torres,55076693,Arequipa,Servicios,2023-05-22
+CLI-0048,Sofía Rojas Castro,72535301,Arequipa,Comercio,2024-03-06
+CLI-0049,Ricardo Chávez Salazar,10791358,Áncash,Comercio,2024-02-04
+CLI-0050,Patricia Espinoza Ramírez,75529051,Lima,Servicios,2023-01-30
+CLI-0051,Diego Gonzales Espinoza,13619375,Puno,Servicios,2024-11-09
+CLI-0052,María Torres Chávez,53936531,Lima,Comercio,2025-02-18
+CLI-0053,Carlos Salazar Quispe,16990811,Loreto,Comercio,2024-10-27
+CLI-0054,Carmen Sánchez Quispe,30452412,Lima,Servicios,2023-04-28
+CLI-0055,Rosa Espinoza Espinoza,25372341,Junín,Comercio,2023-11-15
+CLI-0056,Miguel Chávez Sánchez,20200074,Piura,Agricultura,2023-09-06
+CLI-0057,Ana Vásquez Mamani,56600900,La Libertad,Servicios,2023-03-12
+CLI-0058,Ana Rojas Huamán,71705170,Cusco,Servicios,2025-01-21
+CLI-0059,Valeria Mendoza Rojas,46023439,Arequipa,Comercio,2023-03-30
+CLI-0060,Gabriela Chávez Castro,13852048,La Libertad,Comercio,2024-05-14
+CLI-0061,Raúl Torres Gutiérrez,11362459,La Libertad,Comercio,2023-09-05
+CLI-0062,Hugo Salazar Mendoza,12314351,Lima,Comercio,2024-12-09
+CLI-0063,Elena Rojas Gutiérrez,54398056,Arequipa,Servicios,2023-11-10
+CLI-0064,Patricia Pérez Sánchez,39042654,Junín,Comercio,2024-08-26
+CLI-0065,José Vargas Ramírez,58436637,Lima,Comercio,2024-06-30
+CLI-0066,Luis Salazar Rodríguez,11646234,Piura,Servicios,2024-03-27
+CLI-0067,Ana Flores Chávez,76001106,Lima,Servicios,2023-02-24
+CLI-0068,Carmen Rodríguez Gutiérrez,65857931,Piura,Agricultura,2023-08-20
+CLI-0069,Ricardo Rojas Vargas,18083974,Piura,Agricultura,2025-02-20
+CLI-0070,Rosa Gutiérrez Flores,31009452,Lima,Servicios,2024-08-31
+CLI-0071,Diego Flores Ramírez,45507920,Junín,Servicios,2024-11-08
+CLI-0072,Luis Torres Gonzales,19584466,Lima,Agricultura,2024-09-01
+CLI-0073,Raúl Vargas Chávez,46540265,La Libertad,Servicios,2023-03-24
+CLI-0074,Juan Flores Ramírez,12784407,Loreto,Servicios,2023-10-03
+CLI-0075,Diego Torres Pérez,68503492,Piura,Servicios,2023-04-04
+CLI-0076,Rosa Castro Rojas,76500726,Arequipa,Manufactura,2025-04-13
+CLI-0077,Ana Chávez Castillo,10154493,Cusco,Servicios,2024-02-28
+CLI-0078,Diego Mamani Sánchez,45843681,Piura,Manufactura,2024-03-24
+CLI-0079,Carmen Pérez Vargas,11835355,Piura,Comercio,2025-05-11
+CLI-0080,Valeria Vargas Castillo,46698468,Arequipa,Servicios,2024-04-28
+CLI-0081,Fernando Gonzales Flores,47077298,Junín,Agricultura,2023-12-15
+CLI-0082,Lucía Vásquez Vásquez,75718414,Lambayeque,Servicios,2024-05-10
+CLI-0083,Jorge Sánchez Ramírez,61401477,Lima,Agricultura,2023-02-14
+CLI-0084,Gabriela Gonzales Salazar,14968688,Lima,Manufactura,2023-12-06
+CLI-0085,Diego Quispe Gonzales,65026398,Lambayeque,Manufactura,2023-03-18
+CLI-0086,Hugo Flores Castro,61003997,Áncash,Servicios,2025-02-16
+CLI-0087,Gabriela Vargas Ramírez,22130508,La Libertad,Comercio,2024-10-10
+CLI-0088,Juan Mamani Castro,17532195,Arequipa,Comercio,2023-05-30
+CLI-0089,Rosa Flores Espinoza,61344226,Piura,Comercio,2024-08-20
+CLI-0090,Juan Mendoza Vargas,31203129,Lima,Manufactura,2024-08-24
+CLI-0091,Lucía Sánchez Chávez,74855088,Lima,Comercio,2024-01-03
+CLI-0092,Gabriela Chávez Torres,11086890,Piura,Servicios,2025-02-01
+CLI-0093,Lucía Ramírez Espinoza,57287718,Lima,Comercio,2023-09-14
+CLI-0094,Hugo Rodríguez Mamani,51464269,Junín,Comercio,2024-01-09
+CLI-0095,Rosa Sánchez Gonzales,59104566,La Libertad,Manufactura,2025-04-30
+CLI-0096,Lucía Castro Rodríguez,72858374,Áncash,Comercio,2023-08-20
+CLI-0097,Patricia Huamán Flores,62958901,Lima,Servicios,2024-04-10
+CLI-0098,Hugo Huamán Rodríguez,41383044,La Libertad,Servicios,2024-07-28
+CLI-0099,Diego Vargas Rojas,25659979,Lima,Manufactura,2023-11-08
+CLI-0100,Miguel Mendoza Huamán,66254240,Piura,Agricultura,2024-02-29
+CLI-0101,Pedro Mamani Huamán,39161443,La Libertad,Manufactura,2025-05-25
+CLI-0102,Hugo Huamán Mamani,63437398,Lima,Manufactura,2025-05-18
+CLI-0103,Juan Mamani Castro,42691263,Loreto,Agricultura,2023-07-30
+CLI-0104,Carmen Castro Gonzales,10380581,Lima,Manufactura,2023-05-14
+CLI-0105,Luis Quispe Huamán,41934639,Piura,Comercio,2023-09-29
+CLI-0106,Valeria Mendoza Huamán,78885632,Piura,Servicios,2023-08-15
+CLI-0107,Fernando Vargas Mendoza,14180968,Lima,Servicios,2024-02-16
+CLI-0108,Carlos Castro Espinoza,29909029,Lima,Comercio,2024-10-10
+CLI-0109,Lucía Mendoza Castillo,67740376,Lima,Agricultura,2025-05-23
+CLI-0110,Sofía Mendoza Ramírez,65541117,Arequipa,Servicios,2024-03-01
+CLI-0111,Luis Salazar Flores,22243983,Lambayeque,Comercio,2023-04-09
+CLI-0112,Patricia Gutiérrez Castro,26405605,Arequipa,Agricultura,2025-02-07
+CLI-0113,Lucía Huamán Rodríguez,78103759,Lima,Servicios,2023-08-18
+CLI-0114,Pedro Vásquez Ramírez,67594492,Lambayeque,Manufactura,2025-04-18
+CLI-0115,Gabriela Torres Quispe,34215035,Lima,Agricultura,2023-12-14
+CLI-0116,Carlos Gonzales Quispe,22315507,Junín,Comercio,2024-03-05
+CLI-0117,Ricardo Espinoza Flores,17061037,Lima,Agricultura,2023-02-20
+CLI-0118,Diego Rojas Torres,38933176,Junín,Comercio,2024-03-16
+CLI-0119,Lucía Mamani Ramírez,63051354,Loreto,Comercio,2023-07-29
+CLI-0120,Jorge Rodríguez Quispe,76757928,Junín,Comercio,2024-01-25
+CLI-0121,Elena Flores Chávez,15677713,La Libertad,Servicios,2023-03-21
+CLI-0122,Sofía Vargas Rodríguez,64362516,Lima,Comercio,2025-03-31
+CLI-0123,Sofía Rodríguez Ramírez,68475513,Piura,Servicios,2024-02-10
+CLI-0124,Carlos Castillo Rodríguez,78444607,Lima,Agricultura,2023-12-26
+CLI-0125,Luis Torres Sánchez,33286644,Piura,Agricultura,2024-11-02
+CLI-0126,Ricardo Vásquez Mendoza,53380275,Lambayeque,Servicios,2023-06-04
+CLI-0127,Ricardo Mamani Huamán,78093604,Lima,Servicios,2023-02-08
+CLI-0128,Carlos Espinoza Espinoza,78057490,Arequipa,Servicios,2025-03-21
+CLI-0129,José Castro Espinoza,73837847,La Libertad,Manufactura,2024-04-06
+CLI-0130,Fernando Pérez Mamani,43251599,Cusco,Manufactura,2024-06-20
+CLI-0131,Sofía Castro Espinoza,17028380,Junín,Servicios,2023-03-09
+CLI-0132,Gabriela Espinoza Gonzales,54743095,Lima,Servicios,2023-12-25
+CLI-0133,Raúl Flores Vargas,60557040,Cusco,Comercio,2023-05-11
+CLI-0134,Fernando Flores Rojas,78248169,Arequipa,Comercio,2023-07-04
+CLI-0135,Luis Gonzales Flores,49700543,Lambayeque,Comercio,2025-02-28
+CLI-0136,Andrea Gonzales Espinoza,60562485,Lima,Comercio,2024-12-10
+CLI-0137,Sofía Huamán Ramírez,69619341,Piura,Agricultura,2025-03-13
+CLI-0138,Valeria Sánchez Huamán,69135982,La Libertad,Comercio,2024-01-27
+CLI-0139,Andrea Gonzales Torres,17003454,Cusco,Agricultura,2024-07-21
+CLI-0140,Carlos Pérez Torres,70306604,Puno,Comercio,2024-03-23
+CLI-0141,Juan Rojas Mamani,63211150,La Libertad,Comercio,2023-03-25
+CLI-0142,Hugo Castro Gonzales,28468304,Lima,Manufactura,2024-04-28
+CLI-0143,Juan Flores Quispe,44349528,Lima,Comercio,2025-01-14
+CLI-0144,Ana Mamani Ramírez,66348030,Piura,Servicios,2023-03-06
+CLI-0145,Fernando Vásquez Ramírez,29270557,Arequipa,Comercio,2023-12-28
+CLI-0146,Elena Flores Castillo,78092370,Junín,Servicios,2023-01-21
+CLI-0147,Pedro Quispe Huamán,19067690,Arequipa,Agricultura,2024-10-05
+CLI-0148,Elena Gutiérrez Castro,33500064,Lambayeque,Servicios,2024-12-13
+CLI-0149,Diego Mamani Vargas,37057085,Lima,Comercio,2023-02-12
+CLI-0150,Valeria Torres Mamani,35649468,Arequipa,Agricultura,2023-02-18
+CLI-0151,Miguel Mendoza Chávez,55504725,Loreto,Servicios,2024-05-24
+CLI-0152,Sofía Flores Rojas,34220459,Piura,Comercio,2023-03-23
+CLI-0153,Rosa Mendoza Huamán,70012727,Lima,Agricultura,2023-12-28
+CLI-0154,María Flores Chávez,58762794,La Libertad,Agricultura,2023-06-13
+CLI-0155,María Gonzales Flores,41674763,Junín,Comercio,2024-01-28
+CLI-0156,Elena Huamán Mendoza,20319387,Piura,Servicios,2024-02-12
+CLI-0157,Rosa Salazar Castillo,61940566,Puno,Comercio,2025-03-04
+CLI-0158,Valeria Sánchez Rodríguez,28217159,Lambayeque,Servicios,2024-12-31
+CLI-0159,Jorge Huamán Flores,48971765,Puno,Agricultura,2024-12-29
+CLI-0160,Carmen Rodríguez Sánchez,28639738,Lima,Servicios,2024-01-05
+CLI-0161,Andrea Flores Flores,51512297,Arequipa,Agricultura,2024-05-05
+CLI-0162,Jorge Flores Mendoza,72523073,Cusco,Comercio,2025-06-18
+CLI-0163,Luis Rojas Castillo,17437386,Lambayeque,Servicios,2023-11-08
+CLI-0164,Fernando Vargas Flores,43635675,Lima,Manufactura,2023-10-09
+CLI-0165,Rosa Vásquez Vásquez,30695604,Lima,Servicios,2024-09-11
+CLI-0166,Carlos Mamani Vásquez,45521514,Cusco,Agricultura,2024-03-02
+CLI-0167,Hugo Vargas Salazar,42866956,Junín,Servicios,2023-11-01
+CLI-0168,Diego Sánchez Castro,29282885,Arequipa,Agricultura,2025-01-21
+CLI-0169,Fernando Gutiérrez Rodríguez,52831009,Lima,Comercio,2024-04-05
+CLI-0170,Andrea Rojas Ramírez,31434525,Lambayeque,Manufactura,2025-01-08
+CLI-0171,Valeria Vargas Salazar,13110670,Lima,Comercio,2024-04-13
+CLI-0172,Valeria Espinoza Salazar,48352498,La Libertad,Agricultura,2024-03-17
+CLI-0173,María Chávez Mamani,36126192,Arequipa,Comercio,2024-01-31
+CLI-0174,Gabriela Espinoza Rodríguez,27268907,Loreto,Comercio,2025-03-24
+CLI-0175,Andrea Castillo Chávez,77119320,Lima,Comercio,2024-12-31
+CLI-0176,Fernando Gonzales Castro,52752377,Lima,Manufactura,2025-01-27
+CLI-0177,Valeria Vásquez Vargas,73739005,Lambayeque,Comercio,2024-11-20
+CLI-0178,Raúl Quispe Espinoza,73698420,Lima,Servicios,2025-03-05
+CLI-0179,Fernando Espinoza Chávez,29834119,Lambayeque,No Especificado,2024-08-09
+CLI-0180,Sofía Sánchez Rojas,77353073,Junín,Manufactura,2025-06-12
+CLI-0181,Patricia Castro Salazar,60576565,Arequipa,Comercio,2024-06-29
+CLI-0182,Hugo Torres Espinoza,74985553,Lima,Comercio,2024-07-25
+CLI-0183,Raúl Sánchez Salazar,52552488,La Libertad,Servicios,2025-03-25
+CLI-0184,Miguel Huamán Gonzales,48983895,Lima,Manufactura,2023-03-22
+CLI-0185,José Gutiérrez Torres,46456416,Lima,Servicios,2024-08-23
+CLI-0186,Carmen Mamani Rodríguez,65472370,No Especificado,Servicios,2024-11-28
+CLI-0187,Hugo Salazar Salazar,36770527,Junín,Comercio,2023-10-20
+CLI-0188,Patricia Mamani Pérez,66087572,Puno,Comercio,2023-02-07
+CLI-0189,Lucía Mamani Quispe,50049524,Piura,Comercio,2023-12-10
+CLI-0190,Luis Castillo Mendoza,46619573,Lima,Comercio,2023-06-16
+CLI-0191,Jorge Vargas Vásquez,35925669,Lima,Agricultura,2024-02-20
+CLI-0192,Rosa Gonzales Salazar,53433080,Áncash,Comercio,2024-01-28
+CLI-0193,Claudia Vásquez Quispe,45105069,Cusco,Servicios,2023-03-05
+CLI-0194,Raúl Vargas Rodríguez,49599276,Arequipa,Comercio,2023-05-17
+CLI-0195,Raúl Gutiérrez Salazar,39314711,Junín,Servicios,2024-09-02
+CLI-0196,Carlos Vásquez Rodríguez,18289024,Lambayeque,Manufactura,2023-07-27
+CLI-0197,Ana Sánchez Vásquez,75609379,Lima,Servicios,2025-04-08
+CLI-0198,Patricia Mendoza Vargas,12921981,Arequipa,Agricultura,2025-02-02
+CLI-0199,Patricia Mamani Flores,73360324,Lima,Comercio,2025-02-26
+CLI-0200,Elena Chávez Mendoza,60666702,Arequipa,Servicios,2024-11-08
+CLI-0201,Patricia Chávez Castillo,27092236,Cusco,Comercio,2023-01-04
+CLI-0202,Sofía Gutiérrez Chávez,40824989,Lima,Comercio,2023-10-10
+CLI-0203,Gabriela Rojas Espinoza,12099943,Lima,Comercio,2024-08-31
+CLI-0204,Claudia Mamani Chávez,68916591,Lima,Comercio,2025-06-03
+CLI-0205,Claudia Vásquez Castro,53038943,Lima,Agricultura,2024-11-07
+CLI-0206,Ricardo Pérez Rojas,76521096,Lima,Comercio,2024-10-20
+CLI-0207,Luis Vargas Chávez,34679818,Junín,Servicios,2025-05-19
+CLI-0208,María Gutiérrez Rojas,65902739,Piura,Comercio,2023-09-06
+CLI-0209,Elena Flores Gutiérrez,35566010,Lima,Comercio,2024-09-11
+CLI-0210,Claudia Gutiérrez Sánchez,74343201,No Especificado,Manufactura,2023-11-07
+CLI-0211,Valeria Ramírez Espinoza,37449289,Arequipa,Comercio,2023-11-26
+CLI-0212,Pedro Huamán Castillo,76743428,La Libertad,Agricultura,2025-01-09
+CLI-0213,Sofía Mamani Vásquez,39698906,Junín,Comercio,2024-07-20
+CLI-0214,Jorge Ramírez Chávez,42981324,La Libertad,Servicios,2024-12-02
+CLI-0215,Claudia Salazar Mendoza,32579937,Junín,Comercio,2023-05-24
+CLI-0216,Hugo Mamani Castillo,14539747,Lambayeque,Comercio,2025-04-17
+CLI-0217,Carmen Flores Gonzales,11226946,Lima,Servicios,2023-03-03
+CLI-0218,Valeria Quispe Quispe,65208920,Lima,Servicios,2023-10-09
+CLI-0219,Sofía Pérez Rodríguez,22927031,La Libertad,Comercio,2024-09-26
+CLI-0220,Elena Chávez Mendoza,42642810,Loreto,Comercio,2024-12-01
+CLI-0221,María Flores Chávez,60903955,Arequipa,Servicios,2024-10-14
+CLI-0222,Jorge Vásquez Rodríguez,15711200,Lima,Manufactura,2024-12-09
+CLI-0223,Pedro Gutiérrez Vásquez,14416002,Lima,Agricultura,2023-01-17
+CLI-0224,Miguel Flores Vargas,31803703,Piura,Servicios,2025-05-19
+CLI-0225,Luis Flores Castillo,56420476,Lima,Servicios,2025-05-08
+CLI-0226,Jorge Quispe Torres,70471823,La Libertad,Comercio,2024-01-20
+CLI-0227,Andrea Vargas Ramírez,19865900,Lima,Comercio,2024-12-29
+CLI-0228,Carlos Quispe Vargas,69691437,Arequipa,Comercio,2023-05-16
+CLI-0229,Ana Quispe Flores,57501571,Piura,Servicios,2025-03-14
+CLI-0230,Carlos Gutiérrez Ramírez,79941466,Lima,Comercio,2023-05-23
+CLI-0231,Pedro Rojas Vargas,74992426,Junín,Comercio,2023-09-10
+CLI-0232,Luis Vargas Quispe,63108878,Arequipa,Servicios,2025-04-03
+CLI-0233,Hugo Espinoza Gonzales,50323741,Arequipa,Manufactura,2023-07-25
+CLI-0234,Claudia Salazar Vásquez,42537638,Arequipa,Comercio,2025-03-15
+CLI-0235,Patricia Pérez Gutiérrez,13612618,Áncash,Servicios,2024-12-26
+CLI-0236,Sofía Salazar Gonzales,50645509,Lima,Servicios,2025-01-02
+CLI-0237,Ricardo Chávez Gutiérrez,77996397,Puno,Agricultura,2024-03-04
+CLI-0238,Patricia Espinoza Flores,24679315,Junín,Servicios,2023-12-30
+CLI-0239,Hugo Chávez Castro,67774765,Lima,Comercio,2023-08-16
+CLI-0240,Diego Huamán Chávez,72151291,Junín,Servicios,2024-05-27
+CLI-0241,Carlos Rodríguez Gonzales,56751880,Arequipa,Servicios,2023-07-31
+CLI-0242,Diego Castro Flores,50300763,Lima,Agricultura,2023-01-24
+CLI-0243,Claudia Ramírez Castillo,33414716,Piura,Comercio,2024-03-12
+CLI-0244,Hugo Rojas Chávez,13918120,Junín,Manufactura,2024-04-05
+CLI-0245,Raúl Flores Vásquez,23656928,Junín,Servicios,2024-01-10
+CLI-0246,Fernando Castro Espinoza,62162278,Piura,Servicios,2023-12-23
+CLI-0247,Lucía Espinoza Vásquez,21375216,Cusco,Comercio,2023-09-02
+CLI-0248,Sofía Espinoza Gonzales,61500679,La Libertad,Servicios,2024-07-04
+CLI-0249,Valeria Vargas Gonzales,35111946,Arequipa,Servicios,2023-02-24
+CLI-0250,Miguel Gutiérrez Castillo,76433728,Arequipa,Servicios,2024-12-28
+CLI-0251,Carmen Vargas Mamani,46890134,Lima,Comercio,2025-03-10
+CLI-0252,Ana Vásquez Rodríguez,45955440,Junín,Agricultura,2024-01-11
+CLI-0253,José Rojas Rodríguez,43223132,Arequipa,Manufactura,2024-04-05
+CLI-0254,Ana Ramírez Sánchez,57060874,Lambayeque,Servicios,2024-03-14
+CLI-0255,María Vásquez Huamán,47726592,Piura,Comercio,2024-12-21
+CLI-0256,Gabriela Rodríguez Gonzales,65243509,Puno,Manufactura,2025-06-06
+CLI-0257,Jorge Ramírez Chávez,75694038,Lima,Servicios,2024-10-04
+CLI-0258,Carlos Chávez Castillo,47342819,Cusco,No Especificado,2024-04-10
+CLI-0259,Diego Huamán Flores,63380520,Lima,Servicios,2023-08-05
+CLI-0260,Luis Vásquez Salazar,56135950,Puno,Agricultura,2023-02-17
+CLI-0261,Rosa Mendoza Mendoza,10090721,Loreto,Servicios,2024-12-06
+CLI-0262,Pedro Flores Huamán,43606680,Lima,Servicios,2024-10-26
+CLI-0263,Carmen Rojas Flores,22775337,Lima,Servicios,2023-05-16
+CLI-0264,Jorge Rodríguez Rojas,27740248,La Libertad,Comercio,2023-04-02
+CLI-0265,Luis Chávez Gonzales,29173414,Lima,Servicios,2024-09-16
+CLI-0266,Luis Rojas Espinoza,69375757,Lambayeque,Comercio,2023-04-13
+CLI-0267,Sofía Castro Gonzales,43257324,Lima,Comercio,2024-07-20
+CLI-0268,Juan Vargas Sánchez,79491111,Piura,Comercio,2024-02-06
+CLI-0269,Valeria Chávez Rodríguez,42357445,No Especificado,Servicios,2024-06-24
+CLI-0270,Ricardo Rojas Huamán,33188838,Junín,No Especificado,2025-02-27
+CLI-0271,María Chávez Castillo,48451741,Piura,Servicios,2024-03-01
+CLI-0272,Luis Torres Flores,51594998,Lima,Manufactura,2025-04-07
+CLI-0273,Hugo Flores Vargas,68718382,Cusco,Agricultura,2023-03-01
+CLI-0274,María Vargas Pérez,26031369,Lima,Comercio,2023-01-12
+CLI-0275,Claudia Torres Pérez,59911470,Lima,Agricultura,2023-10-03
+CLI-0276,Sofía Torres Castillo,18572753,Lima,Manufactura,2024-10-04
+CLI-0277,Ricardo Pérez Huamán,31113788,Lima,Comercio,2024-08-10
+CLI-0278,Juan Ramírez Mamani,73319171,Arequipa,Manufactura,2023-07-03
+CLI-0279,Claudia Rojas Ramírez,53191535,Lima,Manufactura,2023-11-24
+CLI-0280,María Pérez Ramírez,79226031,Loreto,Manufactura,2023-03-12
+CLI-0281,Carlos Gutiérrez Mendoza,11069604,Arequipa,Comercio,2025-03-14
+CLI-0282,Valeria Sánchez Gutiérrez,42900372,Lima,Manufactura,2023-01-25
+CLI-0283,Jorge Quispe Chávez,51273379,Lima,Servicios,2023-09-01
+CLI-0284,Pedro Flores Mamani,41067722,Puno,Servicios,2024-12-18
+CLI-0285,Fernando Gonzales Chávez,20043577,Piura,Comercio,2024-11-09
+CLI-0286,Miguel Castro Castro,70768130,Lima,Comercio,2023-07-27
+CLI-0287,Diego Mendoza Castro,64561191,Lima,Comercio,2025-02-27
+CLI-0288,Rosa Vargas Espinoza,15412975,Lima,Agricultura,2023-06-01
+CLI-0289,Gabriela Vargas Torres,33336132,Lima,Comercio,2024-04-08
+CLI-0290,Luis Rodríguez Quispe,18277097,Lambayeque,Manufactura,2023-05-14
+CLI-0291,Carlos Vásquez Vásquez,44738319,Puno,Comercio,2023-03-08
+CLI-0292,Jorge Rodríguez Mamani,71873691,Lima,Manufactura,2024-03-19
+CLI-0293,Rosa Huamán Sánchez,35118997,Lima,Servicios,2023-06-02
+CLI-0294,Sofía Gutiérrez Salazar,18184472,Lima,Comercio,2024-03-05
+CLI-0295,Patricia Quispe Chávez,58199211,La Libertad,Agricultura,2023-12-19
+CLI-0296,Jorge Espinoza Ramírez,13933043,Puno,Agricultura,2023-03-01
+CLI-0297,Carmen Pérez Rodríguez,43266810,Cusco,Comercio,2025-04-15
+CLI-0298,Ricardo Chávez Huamán,33315234,Lima,Servicios,2025-04-05
+CLI-0299,Elena Vásquez Vásquez,29072646,Piura,Comercio,2025-04-09
+CLI-0300,Carlos Mamani Ramírez,39368039,Lima,Servicios,2023-12-06
+CLI-0301,Jorge Mamani Quispe,29825571,Piura,Manufactura,2025-03-03
+CLI-0302,Raúl Chávez Vásquez,23560308,Arequipa,Comercio,2023-06-11
+CLI-0303,Jorge Pérez Gutiérrez,57892314,Lima,Servicios,2023-06-29
+CLI-0304,Juan Vásquez Chávez,14346338,Lima,Comercio,2025-04-08
+CLI-0305,Luis Castro Flores,41943272,Arequipa,Comercio,2024-10-13
+CLI-0306,Jorge Mendoza Quispe,45596211,Lima,No Especificado,2023-12-25
+CLI-0307,Sofía Pérez Rojas,76180344,Puno,Comercio,2024-01-20
+CLI-0308,Gabriela Ramírez Pérez,70570772,Lima,Agricultura,2023-10-29
+CLI-0309,Miguel Pérez Flores,22496299,Arequipa,Manufactura,2024-05-09
+CLI-0310,Sofía Pérez Mamani,23590593,Arequipa,Manufactura,2024-02-24
+CLI-0311,Lucía Vargas Ramírez,22873617,Lima,No Especificado,2025-05-10
+CLI-0312,Gabriela Espinoza Salazar,36799898,Lima,Comercio,2024-10-15
+CLI-0313,Miguel Salazar Salazar,45568288,Lima,Servicios,2023-07-09
+CLI-0314,Diego Mendoza Torres,40365724,Lambayeque,Servicios,2023-06-04
+CLI-0315,Patricia Rojas Vásquez,40536245,Piura,Agricultura,2025-04-18
+CLI-0316,Ricardo Ramírez Salazar,50111251,Lima,Manufactura,2025-01-01
+CLI-0317,Andrea Gonzales Rodríguez,70269093,Lima,Manufactura,2023-08-05
+CLI-0318,Sofía Sánchez Gonzales,44612921,Arequipa,Agricultura,2025-04-06
+CLI-0319,Pedro Castillo Mendoza,11659440,Junín,Servicios,2024-06-19
+CLI-0320,Ricardo Rodríguez Rodríguez,23554707,Junín,Agricultura,2023-12-19
+CLI-0321,Valeria Mamani Pérez,46965460,Arequipa,Servicios,2024-11-28
+CLI-0322,Carmen Mamani Salazar,46048781,Puno,Comercio,2025-04-17
+CLI-0323,Gabriela Rodríguez Ramírez,28036919,Arequipa,Agricultura,2025-03-03
+CLI-0324,José Mendoza Sánchez,64649480,Junín,Agricultura,2025-06-07
+CLI-0325,Raúl Castillo Chávez,28206610,Junín,Servicios,2024-08-05
+CLI-0326,Carmen Mamani Mendoza,16785951,Puno,Agricultura,2023-10-08
+CLI-0327,Gabriela Quispe Ramírez,59991642,La Libertad,Servicios,2025-06-10
+CLI-0328,Pedro Flores Vargas,13684342,Arequipa,Comercio,2024-08-08
+CLI-0329,José Torres Rojas,78891441,Lima,Agricultura,2025-02-24
+CLI-0330,Juan Ramírez Torres,50998106,Cusco,Agricultura,2023-10-09
+CLI-0331,Diego Vargas Castillo,63304911,Piura,Comercio,2024-11-09
+CLI-0332,Lucía Vargas Rodríguez,74657836,Lima,Manufactura,2024-10-17
+CLI-0333,Hugo Vargas Sánchez,30123169,La Libertad,Comercio,2023-02-28
+CLI-0334,Gabriela Gonzales Quispe,76756250,Loreto,Comercio,2024-03-04
+CLI-0335,José Castro Ramírez,73852097,Puno,Servicios,2024-06-03
+CLI-0336,Lucía Rodríguez Salazar,27172371,Junín,Agricultura,2024-07-26
+CLI-0337,Carlos Ramírez Huamán,39974566,Junín,Comercio,2025-03-18
+CLI-0338,Ana Salazar Mamani,19558414,La Libertad,Comercio,2023-05-03
+CLI-0339,Luis Gonzales Sánchez,55992373,Arequipa,Servicios,2024-04-13
+CLI-0340,Jorge Pérez Castro,17786452,Lima,Comercio,2025-02-18
+CLI-0341,Carlos Gonzales Espinoza,68211760,Piura,Comercio,2024-05-03
+CLI-0342,Juan Castro Castillo,35578773,Lima,Comercio,2025-01-21
+CLI-0343,Miguel Castillo Vásquez,51086072,Lima,Agricultura,2023-11-02
+CLI-0344,Sofía Gonzales Castro,75790669,Arequipa,Comercio,2025-04-11
+CLI-0345,Claudia Quispe Vásquez,77730769,Lima,Comercio,2024-10-28
+CLI-0346,Andrea Mamani Espinoza,16437132,Cusco,Servicios,2023-01-21
+CLI-0347,Pedro Salazar Gonzales,37581060,Cusco,Servicios,2023-11-05
+CLI-0348,Raúl Gonzales Rojas,24081350,La Libertad,Servicios,2023-10-17
+CLI-0349,Pedro Castillo Sánchez,58039455,Cusco,Comercio,2023-02-10
+CLI-0350,Carmen Quispe Quispe,21945758,Puno,Agricultura,2024-11-16
+CLI-0351,Claudia Rodríguez Torres,41025808,La Libertad,Manufactura,2023-09-28
+CLI-0352,Lucía Huamán Castro,67176108,No Especificado,Comercio,2025-02-15
+CLI-0353,Elena Mendoza Espinoza,46011877,Lambayeque,Comercio,2025-04-14
+CLI-0354,Miguel Salazar Rojas,32384662,Lima,Servicios,2023-03-02
+CLI-0355,Valeria Vásquez Mendoza,34328380,Piura,Agricultura,2024-09-18
+CLI-0356,Luis Salazar Salazar,25158211,Puno,Servicios,2023-03-06
+CLI-0357,Claudia Vásquez Vásquez,40062746,Loreto,Servicios,2023-12-13
+CLI-0358,Claudia Ramírez Salazar,56405710,Cusco,Servicios,2023-06-02
+CLI-0359,Hugo Pérez Castillo,72986894,Lambayeque,Agricultura,2023-03-18
+CLI-0360,Fernando Ramírez Gutiérrez,60819877,Arequipa,Comercio,2024-04-15
+CLI-0361,Jorge Rodríguez Salazar,12384932,Lima,Comercio,2024-07-24
+CLI-0362,Hugo Vargas Castillo,37763104,Cusco,Servicios,2023-12-16
+CLI-0363,Patricia Espinoza Espinoza,73502927,Cusco,Comercio,2024-04-08
+CLI-0364,Hugo Vargas Gutiérrez,60182714,Cusco,Comercio,2023-06-18
+CLI-0365,Pedro Espinoza Sánchez,35171649,Lima,Agricultura,2023-08-09
+CLI-0366,Sofía Mamani Vásquez,26538199,Junín,Servicios,2024-11-05
+CLI-0367,Claudia Mamani Gutiérrez,68090825,Lambayeque,Servicios,2024-06-04
+CLI-0368,Luis Rodríguez Chávez,53197138,La Libertad,Comercio,2024-09-15
+CLI-0369,Lucía Mendoza Gonzales,28546206,Arequipa,Agricultura,2025-02-05
+CLI-0370,Claudia Gutiérrez Sánchez,36962876,Lima,Agricultura,2024-12-04
+CLI-0371,Rosa Castillo Gutiérrez,53269298,Cusco,Agricultura,2024-07-29
+CLI-0372,Claudia Gutiérrez Vargas,66691738,Junín,Servicios,2023-01-26
+CLI-0373,Rosa Vargas Torres,29653285,Lambayeque,Servicios,2023-10-30
+CLI-0374,Andrea Gutiérrez Ramírez,62195484,Lima,Agricultura,2025-03-28
+CLI-0375,Sofía Castro Gutiérrez,17221208,Lima,Comercio,2024-09-27
+CLI-0376,Hugo Huamán Vásquez,36369633,Junín,Manufactura,2023-10-29
+CLI-0377,Claudia Castillo Rodríguez,60626689,Lima,Comercio,2023-09-28
+CLI-0378,Raúl Gonzales Mamani,30629718,Puno,Servicios,2025-03-03
+CLI-0379,Ricardo Gutiérrez Huamán,19781894,Junín,Comercio,2023-08-14
+CLI-0380,Patricia Gutiérrez Chávez,22340723,Arequipa,Manufactura,2024-11-10
+CLI-0381,Fernando Salazar Gutiérrez,11181612,Lima,Comercio,2023-09-04
+CLI-0382,Gabriela Castro Chávez,25216804,Arequipa,Servicios,2023-10-17
+CLI-0383,Fernando Mendoza Salazar,15885670,Arequipa,Servicios,2023-11-25
+CLI-0384,Patricia Gutiérrez Quispe,18787479,Lima,Servicios,2023-08-07
+CLI-0385,Raúl Rojas Flores,30636590,Lima,Agricultura,2023-02-08
+CLI-0386,Ricardo Ramírez Torres,64711545,Arequipa,Servicios,2024-03-19
+CLI-0387,Claudia Espinoza Flores,16109168,Cusco,Comercio,2024-05-29
+CLI-0388,Diego Chávez Chávez,14136476,La Libertad,Servicios,2023-05-20
+CLI-0389,Hugo Gonzales Vargas,60080729,Áncash,No Especificado,2025-06-14
+CLI-0390,Patricia Flores Vargas,38192821,Junín,Manufactura,2023-12-19
+CLI-0391,Rosa Ramírez Espinoza,43922427,Lima,Comercio,2025-03-29
+CLI-0392,Patricia Mendoza Gutiérrez,19817298,Arequipa,Comercio,2023-04-11
+CLI-0393,Gabriela Ramírez Rodríguez,48270459,Piura,Manufactura,2023-11-22
+CLI-0394,Luis Vásquez Vásquez,58921480,Junín,Manufactura,2023-06-22
+CLI-0395,Sofía Torres Huamán,28026223,Cusco,Comercio,2024-05-06
+CLI-0396,Rosa Espinoza Flores,47663633,Lambayeque,Comercio,2024-07-05
+CLI-0397,Juan Castillo Quispe,64376227,Junín,Comercio,2023-02-07
+CLI-0398,Luis Huamán Chávez,39971710,Puno,Servicios,2025-05-27
+CLI-0399,Fernando Quispe Ramírez,32259144,Junín,Comercio,2023-06-13
+CLI-0400,Claudia Salazar Huamán,15425057,Lima,Servicios,2023-03-06
+CLI-0401,Elena Chávez Salazar,71021210,Puno,Comercio,2024-10-26
+CLI-0402,Claudia Torres Vásquez,33333727,Arequipa,Comercio,2024-08-24
+CLI-0403,Carmen Castillo Chávez,57365168,Lambayeque,Comercio,2025-03-22
+CLI-0404,Rosa Ramírez Flores,79060560,Cusco,Comercio,2023-07-11
+CLI-0405,Sofía Castro Rodríguez,74628070,Cusco,No Especificado,2024-08-27
+CLI-0406,Ricardo Pérez Gonzales,78805754,Lima,Servicios,2023-02-27
+CLI-0407,Ricardo Quispe Vargas,21508969,Lima,Servicios,2024-04-27
+CLI-0408,Ricardo Pérez Espinoza,78559074,Lima,Agricultura,2023-12-17
+CLI-0409,Luis Rodríguez Quispe,37158762,La Libertad,Manufactura,2024-12-01
+CLI-0410,Andrea Espinoza Mamani,77555702,Junín,Comercio,2024-11-06
+CLI-0411,Gabriela Rojas Castillo,66463253,Arequipa,Comercio,2024-06-26
+CLI-0412,Elena Vásquez Vásquez,23115341,La Libertad,Comercio,2025-02-23
+CLI-0413,Sofía Torres Sánchez,10734097,Cusco,Agricultura,2024-08-14
+CLI-0414,Jorge Rojas Huamán,24305357,Lima,Servicios,2023-09-17
+CLI-0415,Gabriela Chávez Sánchez,65462544,Piura,Servicios,2023-07-03
+CLI-0416,Elena Chávez Gonzales,25983420,Junín,Servicios,2024-12-17
+CLI-0417,Patricia Espinoza Mamani,31573890,Arequipa,Servicios,2025-04-03
+CLI-0418,Carlos Torres Ramírez,59772648,Lima,Comercio,2024-01-29
+CLI-0419,Andrea Mamani Pérez,76353000,La Libertad,Comercio,2024-11-03
+CLI-0420,Fernando Castillo Ramírez,32747608,Cusco,Comercio,2024-11-01
+CLI-0421,Elena Chávez Chávez,36885204,La Libertad,Agricultura,2023-03-12
+CLI-0422,Ricardo Huamán Huamán,47112255,Lima,Manufactura,2024-04-10
+CLI-0423,Ana Gutiérrez Flores,77534222,Arequipa,Manufactura,2025-04-02
+CLI-0424,Pedro Mendoza Chávez,74911705,Junín,Agricultura,2025-03-05
+CLI-0425,Ana Torres Flores,61361533,Piura,Manufactura,2024-11-24
+CLI-0426,Patricia Quispe Torres,43320572,Arequipa,Comercio,2025-02-05
+CLI-0427,Elena Sánchez Vásquez,46114740,Lima,Agricultura,2023-07-14
+CLI-0428,José Ramírez Sánchez,43513553,Lambayeque,Comercio,2025-03-08
+CLI-0429,Andrea Quispe Gutiérrez,15672460,Lambayeque,Comercio,2023-11-19
+CLI-0430,Valeria Pérez Castillo,47616749,Arequipa,Agricultura,2023-05-12
+CLI-0431,Fernando Huamán Chávez,33461307,La Libertad,No Especificado,2024-06-14
+CLI-0432,Ana Castro Huamán,44856447,Lima,Comercio,2023-10-03
+CLI-0433,José Rojas Huamán,58999937,Lambayeque,Comercio,2023-07-04
+CLI-0434,Claudia Torres Ramírez,68011418,Lambayeque,Comercio,2025-03-30
+CLI-0435,Valeria Gonzales Castillo,52376193,Junín,Comercio,2024-07-29
+CLI-0436,José Torres Salazar,22925420,La Libertad,Comercio,2024-01-05
+CLI-0437,Sofía Rodríguez Huamán,36703705,Piura,Servicios,2024-07-05
+CLI-0438,Valeria Mendoza Flores,61146483,Piura,Servicios,2023-05-29
+CLI-0439,Andrea Vásquez Chávez,19575640,Lima,Comercio,2023-11-18
+CLI-0440,Pedro Mendoza Huamán,79918804,Áncash,Comercio,2023-07-08
+CLI-0441,Claudia Flores Sánchez,32402343,Arequipa,Comercio,2025-06-18
+CLI-0442,Carlos Rodríguez Torres,30840572,Lima,Manufactura,2024-02-04
+CLI-0443,Luis Castillo Pérez,13834774,Lima,Comercio,2023-11-30
+CLI-0444,Patricia Mendoza Gonzales,33761455,Piura,Servicios,2025-02-05
+CLI-0445,Lucía Huamán Salazar,40484663,Junín,No Especificado,2024-01-10
+CLI-0446,Luis Huamán Vargas,72974683,La Libertad,No Especificado,2024-05-18
+CLI-0447,Andrea Ramírez Quispe,60149632,Lima,Manufactura,2024-03-23
+CLI-0448,Miguel Ramírez Torres,20631350,La Libertad,Comercio,2025-02-21
+CLI-0449,Hugo Gutiérrez Torres,65419020,Lima,Comercio,2023-05-20
+CLI-0450,Andrea Salazar Sánchez,53036072,Lima,Comercio,2024-07-01
