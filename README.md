@@ -1,99 +1,76 @@
-# Credit Portfolio BI Analytics — Microcréditos y Morosidad en Perú
+# Cartera Crediticia Analytics — Pipeline ETL, SQL & BI
 
-Proyecto de Inteligencia de Negocios end-to-end orientado al monitoreo de cartera de microcréditos, control de morosidad y efectividad de cobranza en Perú (sectores **Comercio**, **Servicios**, **Agricultura** y **Manufactura**).
+Proyecto modular de **Inteligencia de Negocios y Analítica de Datos** orientado al seguimiento de cartera crediticia, control de morosidad por tramos (PAR) y tasas de recuperación en regiones y sectores económicos del Perú.
 
----
+## Problema de Negocio
 
-## 1. Problema de Negocio
+Las áreas de Inteligencia de Negocios y Recuperaciones necesitan transformar registros operativos dispersos (con inconsistencias de formato, duplicados y nulos) en una **única fuente de verdad** que permita responder:
 
-En entidades microfinancieras, el crecimiento de las colocaciones sin control oportuno de la mora erosiona la rentabilidad. Este proyecto responde a preguntas clave de gestión:
+1. ¿Cuánto capital se ha colocado y cuánto se ha recuperado por región y sector económico?
+2. ¿Cuál es el nivel de morosidad real de la cartera activa (`PAR > 0` y `PAR > 30`) y cómo se distribuye por tramos (`Al día`, `1-30`, `31-90`, `+90 días`)?
+3. ¿Cómo evoluciona mensualmente el flujo de desembolsos frente a las recuperaciones?
 
-- ¿Cuál es el nivel real de **Total Colocado**, **Total Recuperado**, **Cartera Vencida** y **% Morosidad**?
-- ¿Cómo se distribuye el riesgo por tramos de atraso (**Al día**, **1-30**, **31-90**, **+90 días**)?
-- ¿Qué regiones y sectores económicos presentan mayor deterioro de cartera y menor tasa de recuperación?
-- ¿Cómo evoluciona mensualmente el flujo de desembolsos frente a las recuperaciones y qué canales de pago concentran la cobranza?
-
----
-
-## 2. Arquitectura y Stack
+## Arquitectura del Proyecto
 
 ```text
-data/raw/*.csv (datos sucios simulados)
-       │
-       ├──► PostgreSQL (Neon)
-       │       ├── 01_schema.sql        (Staging + Tablas normalizadas PK/FK)
-       │       ├── 02_etl_limpieza.sql  (Limpieza, deduplicación y vistas BI)
-       │       └── 03_kpis_negocio.sql  (6 consultas analíticas de negocio)
-       │              │
-       │              ▼
-       │       Power BI Desktop (DAX + Dashboard ejecutivo de 1 página)
-       │
-       └──► excel/build_excel.py ──► data/clean/*.csv + cartera_microcreditos_base.xlsx
-                                           └──► Excel Web (Tablas dinámicas y seguimiento)
-```
-
-- **Python**: Generación de dataset sintético realista (~1,840 registros crudos con errores intencionales para ETL) y construcción del libro Excel base.
-- **PostgreSQL (Neon)**: Almacenamiento en la nube, limpieza SQL (staging -> producción) y vistas analíticas.
-- **Power BI Desktop**: Modelado relacional, medidas DAX y visualización ejecutiva.
-- **Excel Web**: Seguimiento operativo con fórmulas dinámicas y tablas preparadas para tablas dinámicas.
-
----
-
-## 3. Estructura del Repositorio
-
-```text
-credit-portfolio-bi-analytics/
-├── data/
-│   ├── raw/                     # CSVs crudos con errores intencionales
-│   └── clean/                   # CSVs normalizados y deduplicados
-├── docs/                        # Capturas del dashboard y evidencias
+cartera-crediticia-analytics/
+├── data/raw/                   # CSV crudos generados (con anomalías controladas)
+├── docs/
+│   └── ARCHITECTURE_AND_RULES.md  # Reglas de código, datos y fórmulas financieras
 ├── excel/
-│   ├── build_excel.py           # Exporta CSVs limpios y genera el .xlsx
-│   └── cartera_microcreditos_base.xlsx
+│   └── reporte_cartera_crediticia.xlsx  # Reporte limpio listo para Tablas Dinámicas
 ├── powerbi/
-│   └── medidas_dax.md           # Modelo, medidas DAX y guía visual
-├── scripts/
-│   └── generate_data.py         # Generador de dataset sintético Perú
+│   └── medidas_dax.md          # Modelo estrella, calendario DAX y medidas KPI
 ├── sql/
-│   ├── 01_schema.sql            # Tablas staging, producción e índices
-│   ├── 02_etl_limpieza.sql      # Limpieza ETL y vistas vw_cartera_creditos / vw_recuperaciones_detalle
-│   └── 03_kpis_negocio.sql      # 6 consultas KPI (JOIN, GROUP BY, CASE WHEN, CTE)
-├── .gitignore
-└── README.md
+│   ├── 01_schemas_raw.sql      # Esquema raw (ingesta segura en TEXT)
+│   ├── 02_etl_analytics.sql    # Limpieza, deduplicación y tablas tipadas
+│   ├── 03_views_bi.sql         # Vistas analíticas listas para Power BI y Excel
+│   └── 04_kpis_negocio.sql     # Consultas de negocio (JOIN, CTE, CASE WHEN)
+├── src/
+│   ├── config.py               # Configuración y lectura de .env
+│   ├── generator.py            # Generador determinístico de datos sintéticos
+│   ├── db_pipeline.py          # Carga COPY a Neon y ejecución ETL SQL
+│   └── excel_exporter.py       # Exportación automatizada a Excel (.xlsx)
+├── tests/
+│   └── test_invariants.py      # Validación de reglas financieras y de limpieza
+├── main.py                     # Orquestador CLI idempotente
+├── .env.example
+└── requirements.txt
 ```
 
----
+## Stack Tecnológico
 
-## 4. Cómo Ejecutarlo
+- **Base de datos y ETL:** PostgreSQL (Neon), SQL (`CTE`, `WINDOW FUNCTIONS`, `CASE WHEN`, vistas analíticas).
+- **Automatización:** Python 3 (`psycopg2`, `openpyxl`, `python-dotenv`, `pytest`).
+- **Reportería y BI:** Power BI Desktop (Power Query, Modelo Estrella, DAX) y Excel (Tablas Dinámicas y fórmulas de control).
 
-### Paso 1: Generar datos crudos (opcional, ya incluidos en `data/raw/`)
-```bash
-python scripts/generate_data.py
-```
+## Cómo Ejecutarlo
 
-### Paso 2: Regenerar CSVs limpios y libro Excel (opcional, ya generado)
-```bash
-pip install openpyxl
-python excel/build_excel.py
-```
+1. **Instalar dependencias:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Configurar Neon (PostgreSQL):**
+   Copia `.env.example` como `.env` y coloca tu `DATABASE_URL` de Neon.
+3. **Ejecutar el pipeline completo (idempotente):**
+   ```bash
+   python main.py --all
+   ```
+   También puedes ejecutar etapas individuales:
+   - `python main.py --generate` (genera `data/raw/*.csv`)
+   - `python main.py --load-db` (carga `raw.*` y ejecuta el ETL a `analytics.*` en Neon)
+   - `python main.py --export-excel` (genera `excel/reporte_cartera_crediticia.xlsx` desde Neon o modo local con `--local-excel`)
+4. **Ejecutar pruebas de integridad:**
+   ```bash
+   pytest
+   ```
 
-### Paso 3: Cargar y limpiar en PostgreSQL (Neon)
-1. Ejecuta `sql/01_schema.sql` en tu base de datos Neon.
-2. Importa los CSVs de `data/raw/` en `stg_clientes`, `stg_creditos` y `stg_recuperaciones` (vía `psql \copy` o Neon SQL Editor / importador).
-3. Ejecuta `sql/02_etl_limpieza.sql` para poblar las tablas limpias y crear las vistas BI.
-4. Ejecuta `sql/03_kpis_negocio.sql` para validar los 6 indicadores clave.
+## Capturas del Dashboard (Power BI)
 
-### Paso 4: Conectar Power BI Desktop
-Sigue las instrucciones de [powerbi/medidas_dax.md](powerbi/medidas_dax.md) para configurar relaciones, crear las 5 medidas DAX y armar el dashboard de 1 página.
+![Dashboard Cartera Crediticia](docs/img/dashboard_general.png)
 
----
-
-## 5. Capturas del Dashboard
-
-> Guarda tus capturas en `docs/` y actualiza los enlaces cuando publiques tu tablero:
-
-### Dashboard Ejecutivo — Power BI Desktop
-![Dashboard Power BI](docs/dashboard_powerbi.png)
-
-### Seguimiento Operativo — Excel Web
-![Tabla Dinámica Excel Web](docs/seguimiento_excel_web.png)
+### Resultados Verificados (1,500 créditos)
+- **Total Colocado:** S/. 35,104,540.00
+- **Total Recuperado:** S/. 21,244,064.54 (`60.52%`)
+- **Saldo Pendiente Total:** S/. 13,860,475.46
+- **Morosidad (PAR > 30):** `42.04%` (S/. 5,827,560.40)

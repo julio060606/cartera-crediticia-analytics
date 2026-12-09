@@ -1,124 +1,124 @@
-# Guía de Modelado y Medidas DAX — Power BI Desktop
+# Guía de Power BI Desktop y Medidas DAX
 
-Esta guía define el modelo relacional, las medidas DAX exactas y el diseño de una sola página para el dashboard ejecutivo de cartera de microcréditos en Perú.
+## 1. Conexión a Neon (PostgreSQL)
 
----
+1. Abrir **Power BI Desktop** -> **Obtener datos** -> **Base de datos PostgreSQL**.
+2. Ingresar el **Servidor** (host de tu proyecto en Neon, ej. `ep-xxxx.us-east-2.aws.neon.tech`) y la **Base de datos** (`neondb` o el nombre de tu BD).
+3. Seleccionar modo **Importar** y credenciales de base de datos de Neon.
+4. Cargar las tablas del esquema `analytics`:
+   - `analytics.dim_clientes`
+   - `analytics.fact_creditos`
+   - `analytics.fact_recuperaciones`
+   - *(Opcional para validación rápida)* `analytics.vw_resumen_cartera`
 
-## 1. Modelo Relacional y Conexión a Neon (PostgreSQL)
+## 2. Modelo Estrella (Vista de Modelo)
 
-Conecta Power BI Desktop a tu base de datos Neon usando el conector **PostgreSQL database** e importa las **tablas limpias** (o las vistas analíticas):
+Verificar las siguientes relaciones (`1 a muchos`, dirección de filtro único):
 
-- `clientes` (Dimensión)
-- `creditos` (Hechos de colocación y mora)
-- `recuperaciones` (Hechos de cobranza)
+- `dim_clientes[id_cliente]` (1) ---> `fact_creditos[id_cliente]` (*)
+- `fact_creditos[id_credito]` (1) ---> `fact_recuperaciones[id_credito]` (*)
+- `Dim_Calendario[Fecha]` (1) ---> `fact_creditos[fecha_desembolso]` (*) *(relación activa)*
+- `Dim_Calendario[Fecha]` (1) ---> `fact_recuperaciones[fecha_pago]` (*) *(relación inactiva, usada con `USERELATIONSHIP`)*
 
-### Relaciones entre tablas
+### Tabla Calendario (DAX)
 
-| Tabla origen (Muchos) | Columna | Tabla destino (Uno) | Columna | Cardinalidad | Dirección filtro |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `creditos` | `cliente_id` | `clientes` | `cliente_id` | Varios a uno (`*:1`) | Única (`clientes` -> `creditos`) |
-| `recuperaciones` | `credito_id` | `creditos` | `credito_id` | Varios a uno (`*:1`) | Única (`creditos` -> `recuperaciones`) |
-
-> **Recomendación**: Crea una tabla de calendario (`Calendario = CALENDARAUTO()`) y relaciónala con `creditos[fecha_desembolso]` (relación activa) y con `recuperaciones[fecha_pago]` (relación inactiva, activada con `USERELATIONSHIP` cuando necesites analizar cobros por mes).
-
-### Columna calculada sugerida en `creditos` (Tramo de Morosidad)
+Crear una nueva tabla en **Modelado -> Nueva tabla**:
 
 ```dax
-Tramo Mora =
-SWITCH(
-    TRUE(),
-    creditos[dias_mora] = 0, "Al día",
-    creditos[dias_mora] <= 30, "1-30",
-    creditos[dias_mora] <= 90, "31-90",
-    "+90 días"
+Dim_Calendario =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+    "Año", YEAR ( [Date] ),
+    "MesNum", MONTH ( [Date] ),
+    "Mes", FORMAT ( [Date], "mmm", "es-PE" ),
+    "AñoMes", FORMAT ( [Date], "YYYY-MM" )
 )
 ```
 
----
+> Marcar `Dim_Calendario` como tabla de fechas usando la columna `[Date]`, y ordenar `[Mes]` por `[MesNum]`.
 
-## 2. Medidas DAX Exactas
+## 3. Medidas DAX (Crear tabla vacía `_Medidas`)
 
-Crea una tabla vacía llamada `_Medidas` (con **Especificar datos**) para organizar tus KPIs:
-
-### `Total Colocado`
 ```dax
 Total Colocado =
-SUM(creditos[monto_desembolsado])
+SUM ( fact_creditos[monto_otorgado] )
 ```
-*(Formato: Moneda `S/` con 0 o 2 decimales)*
 
-### `Total Recuperado`
 ```dax
 Total Recuperado =
-SUM(recuperaciones[monto_recuperado])
+SUM ( fact_recuperaciones[monto_recuperado] )
 ```
-*(Formato: Moneda `S/` con 0 o 2 decimales)*
 
-### `Cartera Vencida`
 ```dax
-Cartera Vencida =
-SUMX(
-    FILTER(
-        creditos,
-        creditos[dias_mora] > 30
-            || creditos[estado_credito] IN {"Vencido", "Castigado"}
-    ),
-    VAR RecuperadoCredito =
-        CALCULATE(SUM(recuperaciones[monto_recuperado]))
-    RETURN
-        MAX(creditos[monto_desembolsado] - RecuperadoCredito, 0)
+Total Recuperado por Fecha Pago =
+CALCULATE (
+    [Total Recuperado],
+    USERELATIONSHIP ( Dim_Calendario[Date], fact_recuperaciones[fecha_pago] )
 )
 ```
-*(Formato: Moneda `S/` con 0 o 2 decimales)*
 
-### `% Morosidad`
 ```dax
-% Morosidad =
-DIVIDE([Cartera Vencida], [Total Colocado], 0)
+Saldo Pendiente =
+SUMX (
+    fact_creditos,
+    VAR _rec =
+        CALCULATE ( SUM ( fact_recuperaciones[monto_recuperado] ) )
+    RETURN
+        MAX ( 0, fact_creditos[monto_otorgado] - _rec )
+)
 ```
-*(Formato: Porcentaje `0.00%`)*
 
-### `% Tasa Recuperación`
 ```dax
-% Tasa Recuperación =
-DIVIDE([Total Recuperado], [Total Colocado], 0)
+Cartera Activa =
+CALCULATE (
+    [Saldo Pendiente],
+    fact_creditos[estado] IN { "Vigente", "Vencido" }
+)
 ```
-*(Formato: Porcentaje `0.00%`)*
 
----
+```dax
+Cartera en Mora =
+CALCULATE (
+    [Saldo Pendiente],
+    fact_creditos[estado] IN { "Vigente", "Vencido" },
+    fact_creditos[dias_mora] > 0
+)
+```
 
-## 3. Diseño del Dashboard (1 sola página — 16:9)
+```dax
+Cartera PAR 30 =
+CALCULATE (
+    [Saldo Pendiente],
+    fact_creditos[estado] IN { "Vigente", "Vencido" },
+    fact_creditos[dias_mora] > 30
+)
+```
 
-Organiza el lienzo en 3 zonas visuales claras para lectura ejecutiva:
+```dax
+% Morosidad (PAR > 0) =
+DIVIDE ( [Cartera en Mora], [Cartera Activa], 0 )
+```
 
-### Fila superior — Tarjetas KPI + Segmentadores (20% altura)
-1. **5 Tarjetas (KPI Cards)**:
-   - `Total Colocado`
-   - `Total Recuperado`
-   - `Cartera Vencida`
-   - `% Morosidad`
-   - `% Tasa Recuperación`
-2. **Segmentadores (Slicers)** en la parte superior o barra lateral izquierda:
-   - `clientes[region]` (Lista desplegable)
-   - `clientes[sector_economico]` (Mosaico / Botones)
-   - `creditos[Tramo Mora]` (Mosaico / Botones)
+```dax
+% Morosidad (PAR > 30) =
+DIVIDE ( [Cartera PAR 30], [Cartera Activa], 0 )
+```
 
-### Fila central — Evolución y Riesgo (40% altura)
-3. **Gráfico de líneas y columnas agrupadas**:
-   - Eje X: `Mes` (desde `Calendario` o `fecha_desembolso`)
-   - Columnas: `Total Colocado`
-   - Línea: `Total Recuperado` *(si usas tabla Calendario con relación inactiva a `fecha_pago`, usa `CALCULATE([Total Recuperado], USERELATIONSHIP(Calendario[Date], recuperaciones[fecha_pago]))`)*
-4. **Gráfico de barras apiladas o donut**:
-   - Leyenda / Eje: `creditos[Tramo Mora]` (`Al día`, `1-30`, `31-90`, `+90 días`)
-   - Valores: `Total Colocado`
+```dax
+% Tasa Recuperacion =
+DIVIDE ( [Total Recuperado], [Total Colocado], 0 )
+```
 
-### Fila inferior — Geografía, Sectores y Canales (40% altura)
-5. **Gráfico de barras horizontales (Top Regiones con Cartera Vencida)**:
-   - Eje Y: `clientes[region]`
-   - Eje X: `Cartera Vencida` y `% Morosidad` (en tooltip)
-6. **Matriz o gráfico de columnas agrupadas (Sector Económico)**:
-   - Filas / Eje: `clientes[sector_economico]`
-   - Valores: `Total Colocado`, `% Tasa Recuperación`, `% Morosidad`
-7. **Gráfico de anillos (Canales de Pago)**:
-   - Leyenda: `recuperaciones[canal_pago]`
-   - Valores: `Total Recuperado`
+```dax
+Cantidad Creditos =
+COUNTROWS ( fact_creditos )
+```
+
+## 4. Diseño Recomendado del Dashboard (1 Página Ejecutiva)
+
+- **Fila superior (4 tarjetas KPI):** `Total Colocado`, `Total Recuperado`, `% Tasa Recuperacion`, `% Morosidad (PAR > 30)`.
+- **Panel izquierdo superior (Líneas):** Evolución mensual de `Total Colocado` vs. `Total Recuperado por Fecha Pago` (`Dim_Calendario[AñoMes]`).
+- **Panel derecho superior (Barras horizontales):** `Cartera en Mora` y `% Morosidad (PAR > 30)` por `dim_clientes[region]`.
+- **Panel inferior izquierdo (Columnas):** Distribución de `Cantidad Creditos` y `Saldo Pendiente` por `fact_creditos[tramo_mora]`.
+- **Panel inferior derecho (Matriz/Tabla):** Resumen por `dim_clientes[sector_economico]` mostrando `Total Colocado`, `Total Recuperado`, `% Tasa Recuperacion` y `% Morosidad (PAR > 30)`.
+- **Segmentadores (arriba o barra lateral):** `Año`, `region`, `sector_economico`, `estado`.

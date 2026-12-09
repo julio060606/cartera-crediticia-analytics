@@ -142,7 +142,8 @@ FULL OUTER JOIN recuperaciones_mes r ON d.mes = r.mes
 ORDER BY mes;
 
 -- ============================================================================
--- KPI 5: Top 5 regiones con mayor cartera vencida (CTE + Ranking)
+-- KPI 5: Top 5 regiones con mayor cartera vencida sobre el promedio regional
+-- (CTE + HAVING + COUNT(DISTINCT ...) + Subconsulta)
 -- ============================================================================
 WITH saldo_por_credito AS (
     SELECT
@@ -162,20 +163,26 @@ WITH saldo_por_credito AS (
 mora_regional AS (
     SELECT
         region,
+        COUNT(DISTINCT credito_id) AS total_creditos_region,
         COUNT(*) FILTER (WHERE es_vencida) AS creditos_vencidos,
         ROUND(SUM(monto_desembolsado), 2) AS total_colocado_pen,
-        ROUND(SUM(saldo_pendiente) FILTER (WHERE es_vencida), 2) AS cartera_vencida_pen
+        ROUND(COALESCE(SUM(saldo_pendiente) FILTER (WHERE es_vencida), 0), 2) AS cartera_vencida_pen
     FROM saldo_por_credito
     GROUP BY region
+    HAVING COUNT(DISTINCT credito_id) >= 15
 )
 SELECT
     region,
+    total_creditos_region,
     creditos_vencidos,
     total_colocado_pen,
-    COALESCE(cartera_vencida_pen, 0) AS cartera_vencida_pen,
-    ROUND(100.0 * COALESCE(cartera_vencida_pen, 0) / NULLIF(total_colocado_pen, 0), 2) AS pct_morosidad_regional
+    cartera_vencida_pen,
+    ROUND(100.0 * cartera_vencida_pen / NULLIF(total_colocado_pen, 0), 2) AS pct_morosidad_regional
 FROM mora_regional
-ORDER BY cartera_vencida_pen DESC NULLS LAST
+WHERE cartera_vencida_pen > (
+    SELECT AVG(cartera_vencida_pen) FROM mora_regional
+)
+ORDER BY cartera_vencida_pen DESC
 LIMIT 5;
 
 -- ============================================================================
